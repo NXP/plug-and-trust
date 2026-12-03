@@ -86,6 +86,9 @@ uint32_t LPI2C1_GetFreq(void)
 #define DEBUG_PRINT_KINETIS_I2C(Operation, status)                                                       \
     if(result == kStatus_Success) { /* LPI2C_LOG_PRINTF(Operation " OK\r\n");                   */ }       \
     else if(result == kStatus_LPI2C_Nak) { /* LPI2C_LOG_PRINTF(Operation " A-Nak\r\n");  		*/ }       \
+    /* Workaround LPI2C v2.6.8 : TX FIFO not drained before READ in NonBlocking path.           */           \
+    /* kStatus_LPI2C_FifoError is a transient stale flag — T1oI2C retry handles recovery.        */          \
+    else if(result == kStatus_LPI2C_FifoError) { /* LPI2C_LOG_PRINTF(Operation " FifoErr\r\n"); */ }         \
     else if(result == kStatus_LPI2C_Busy) LPI2C_LOG_PRINTF(Operation " Busy\r\n");                           \
     else if(result == kStatus_LPI2C_Idle) LPI2C_LOG_PRINTF(Operation " Idle\r\n");                           \
     else if(result == kStatus_LPI2C_Timeout) LPI2C_LOG_PRINTF(Operation " T/O\r\n");                         \

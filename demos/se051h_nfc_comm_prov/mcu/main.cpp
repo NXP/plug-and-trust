@@ -12,8 +12,10 @@
 #include "task.h"
 #include <assert.h>
 #if SSS_USE_MBEDTLS_PSA_APIS
-#include "nvs_port.h"
+extern "C" {
 #include <settings.h>
+}
+#include "nvs_port.h"
 #endif
 #include <nxLog_App.h>
 #if defined(SSS_USE_FTR_FILE)

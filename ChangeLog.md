@@ -1,5 +1,12 @@
 # Plug-And-Trust Mini Package Change Log
 
+## v04.07.04.41
+
+- Migrated SE05x Matter MCU demos to mbedTLS 4.x.
+- RT1060 I2C interface file (`hostlib\hostLib\platform\rt\rt1060\i2c_imxrt.c`) updated to ignore the FIFO errors.
+
+## Branched out from matter_1_6_se05x_psa
+
 ## v04.07.04.19
 
 - Bug fix - Fix for SCP03 response MAC verification skipped for short responses

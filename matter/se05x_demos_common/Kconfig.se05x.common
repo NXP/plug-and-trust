@@ -21,6 +21,11 @@ config SE05X_SECURE_SESSION
 	select SETTINGS
 	select SETTINGS_RUNTIME
 	select MCUX_COMPONENT_middleware.wireless.framework
+	select MCUX_COMPONENT_middleware.mbedtls
+	select MCUX_COMPONENT_middleware.mbedtls.tf_psa_crypto
+	select MCUX_COMPONENT_middleware.mbedtls.tf_psa_crypto.default_config
+	select MCUX_COMPONENT_middleware.mbedtls.tf_psa_crypto.builtin_driver
+	select MCUX_COMPONENT_component.psa_crypto_driver.mbedtls_thread_alt
 	help
 	  Helper symbol that is enabled when any SE05X feature requiring
 	  secure session is enabled.
@@ -69,8 +74,8 @@ config CHIP_NXP_RT1060_SDK_DEPENDENCIES
 	select MCUX_COMPONENT_middleware.sdmmc.host.usdhc
 	select MCUX_COMPONENT_middleware.sdmmc.sdio
 	select MCUX_COMPONENT_component.wifi_bt_module.config
-	select MCUX_COMPONENT_middleware.mbedtls3x
-	select MCUX_COMPONENT_component.psa_crypto_driver.dcp
+	select MCUX_COMPONENT_driver.trng
+	select MCUX_COMPONENT_component.psa_crypto_driver.dcp if SE05X_SECURE_SESSION
     help
         NXP RT1060 platform sdk dependencies.
 
@@ -79,8 +84,7 @@ config CHIP_NXP_RW612_SDK_DEPENDENCIES
     depends on MCUX_HW_DEVICE_RW612 || MCUX_HW_DEVICE_RW610
 	default y
 	select MCUX_COMPONENT_middleware.freertos-kernel.cm33_non_trustzone
-	select MCUX_COMPONENT_middleware.mbedtls3x
-	select MCUX_COMPONENT_component.psa_crypto_driver.els_pkc
+	select MCUX_COMPONENT_component.psa_crypto_driver.els_pkc if SE05X_SECURE_SESSION
 	select MCUX_COMPONENT_component.osa
     help
         NXP RW612 platform sdk dependencies.
@@ -120,8 +124,13 @@ config CHIP_NXP_MCXW72_SDK_DEPENDENCIES
 	select MCUX_COMPONENT_middleware.wireless.framework.hw_parameter
 	select MCUX_COMPONENT_middleware.wireless.framework.lowpower
 	select MCUX_COMPONENT_middleware.wireless.framework.workq
-	select MCUX_COMPONENT_middleware.mbedtls3x
 	select MCUX_COMPONENT_component.flash_nor_lpspi
+	select MCUX_COMPONENT_middleware.mbedtls
+	select MCUX_COMPONENT_middleware.mbedtls.tf_psa_crypto
+	select MCUX_COMPONENT_middleware.mbedtls.tf_psa_crypto.default_config
+	select MCUX_COMPONENT_middleware.mbedtls.tf_psa_crypto.builtin_driver
+	select MCUX_COMPONENT_component.psa_crypto_driver.mbedtls_thread_alt
+	select MCUX_COMPONENT_middleware.SECURE_STORAGE
 	select MCUX_COMPONENT_component.psa_crypto_driver.ele_s200
     help
         NXP MCXW72 platform sdk dependencies.
@@ -268,13 +277,5 @@ config INCLUDE_xTaskGetHandle
 
 config configKERNEL_PROVIDED_STATIC_MEMORY
 	default y
-
-if SE05X_SECURE_SESSION || MCUX_HW_DEVICE_MCXW727C
-	choice MCUX_COMPONENT_middleware.mbedtls.port.selection
-		default MCUX_COMPONENT_middleware.mbedtls.port.els_pkc if MCUX_HW_DEVICE_RW612 || MCUX_HW_DEVICE_RW610
-		default MCUX_COMPONENT_middleware.mbedtls.port.ksdk if MCUX_HW_DEVICE_MIMXRT1061 || MCUX_HW_DEVICE_MIMXRT1062
-		default MCUX_COMPONENT_middleware.mbedtls.port.sssapi if MCUX_HW_DEVICE_MCXW716C || MCUX_HW_DEVICE_MCXW727C
-	endchoice
-endif
 
 source "Kconfig.mcuxpresso"

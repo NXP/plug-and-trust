@@ -77,9 +77,12 @@ if (CONFIG_MCUX_HW_DEVICE_MCXW727C)
 endif()
 
 
-mcux_add_macro(
-    MBEDTLS_USER_CONFIG_FILE=\\\"${CHIP_ROOT}/third_party/simw-top-mini/repo/matter/se05x_demos_common/se05x_provision_mbedtls_user_config.h\\\"
-)
+if (CONFIG_SE05X_SECURE_SESSION)
+    mcux_add_macro(
+        TF_PSA_CRYPTO_USER_CONFIG_FILE=\\\"${CHIP_ROOT}/third_party/simw-top-mini/repo/matter/se05x_demos_common/se05x_provision_mbedtls_user_config.h\\\"
+    )
+endif()
+
 if (CONFIG_MCUX_HW_DEVICE_MCXW727C)
         mcux_add_macro(
         CHIP_SYSTEM_CONFIG_USE_OPENTHREAD_ENDPOINT=1
